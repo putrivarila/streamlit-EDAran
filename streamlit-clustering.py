@@ -1378,30 +1378,12 @@ elif page == "K-Medoids":
             st.session_state.kmedoids_search_result = search_kmedoids_k(X_pca)
 
     if "kmedoids_search_result" in st.session_state:
-        search_result = st.session_state.kmedoids_search_result.copy()
-        search_result["Rank_Silhouette"] = search_result["Silhouette Score"].rank(
-            ascending=False, method="min"
-        )
-        search_result["Rank_Davies_Bouldin"] = search_result["Davies-Bouldin Index"].rank(
-            ascending=True, method="min"
-        )
-        search_result["Rank_Calinski_Harabasz"] = search_result["Calinski-Harabasz Index"].rank(
-            ascending=False, method="min"
-        )
-        search_result["Total_Rank"] = search_result[
-            ["Rank_Silhouette", "Rank_Davies_Bouldin", "Rank_Calinski_Harabasz"]
-        ].sum(axis=1)
-
-        best_idx = search_result["Total_Rank"].idxmin()
-        best = search_result.loc[best_idx]
-
+        search_result = st.session_state.kmedoids_search_result
         st.dataframe(search_result.round(4), hide_index=True, use_container_width=True)
+        best = search_result.loc[search_result["Silhouette Score"].idxmax()]
         st.info(
-            f"Konfigurasi K-Medoids terpilih berdasarkan total ranking tiga metrik "
-            f"(Silhouette, Davies-Bouldin, dan Calinski-Harabasz) adalah "
-            f"**K = {int(best['Jumlah Cluster (K)'])}** "
-            f"dengan total ranking **{best['Total_Rank']:.0f}**. "
-            f"Semakin kecil total ranking, semakin baik peringkat gabungannya."
+            f"Konfigurasi dengan Silhouette Score tertinggi pada pengujian ini "
+            f"adalah **K = {int(best['Jumlah Cluster (K)'])}**."
         )
 
 
