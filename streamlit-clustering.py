@@ -1376,53 +1376,53 @@ elif page == "K-Medoids":
         with st.spinner("Menghitung beberapa konfigurasi K-Medoids. Proses ini dapat memerlukan waktu..."):
             st.session_state.kmedoids_search_result = search_kmedoids_k(X_pca)
 
-    if "kmedoids_search_result" in st.session_state:
-    search_result = st.session_state.kmedoids_search_result
+        if "kmedoids_search_result" in st.session_state:
+        search_result = st.session_state.kmedoids_search_result
 
-    # Ranking Silhouette Score (tertinggi = terbaik)
-    search_result["Rank_Silhouette"] = (
-        search_result["Silhouette Score"]
-        .rank(ascending=False, method="min")
-    )
+        # Ranking Silhouette Score (tertinggi = terbaik)
+        search_result["Rank_Silhouette"] = (
+            search_result["Silhouette Score"]
+            .rank(ascending=False, method="min")
+        )
 
-    # Ranking Davies-Bouldin Index (terendah = terbaik)
-    search_result["Rank_Davies_Bouldin"] = (
-        search_result["Davies-Bouldin Index"]
-        .rank(ascending=True, method="min")
-    )
+        # Ranking Davies-Bouldin Index (terendah = terbaik)
+        search_result["Rank_Davies_Bouldin"] = (
+            search_result["Davies-Bouldin Index"]
+            .rank(ascending=True, method="min")
+        )
 
-    # Ranking Calinski-Harabasz Index (tertinggi = terbaik)
-    search_result["Rank_Calinski_Harabasz"] = (
-        search_result["Calinski-Harabasz Index"]
-        .rank(ascending=False, method="min")
-    )
+        # Ranking Calinski-Harabasz Index (tertinggi = terbaik)
+        search_result["Rank_Calinski_Harabasz"] = (
+            search_result["Calinski-Harabasz Index"]
+            .rank(ascending=False, method="min")
+        )
 
-    # Menghitung total ranking ketiga metrik
-    search_result["Total_Rank"] = search_result[
-        [
-            "Rank_Silhouette",
-            "Rank_Davies_Bouldin",
-            "Rank_Calinski_Harabasz"
+        # Menghitung total ranking ketiga metrik
+        search_result["Total_Rank"] = search_result[
+            [
+                "Rank_Silhouette",
+                "Rank_Davies_Bouldin",
+                "Rank_Calinski_Harabasz"
+            ]
+        ].sum(axis=1)
+
+        # Menampilkan tabel hasil evaluasi dan ranking
+        st.dataframe(
+            search_result.round(4),
+            hide_index=True,
+            use_container_width=True
+        )
+
+        # Memilih K dengan total ranking terkecil
+        best = search_result.loc[
+            search_result["Total_Rank"].idxmin()
         ]
-    ].sum(axis=1)
 
-    # Menampilkan tabel hasil evaluasi dan ranking
-    st.dataframe(
-        search_result.round(4),
-        hide_index=True,
-        use_container_width=True
-    )
-
-    # Memilih K dengan total ranking terkecil
-    best = search_result.loc[
-        search_result["Total_Rank"].idxmin()
-    ]
-
-    st.success(
-        f"K terbaik berdasarkan total ranking adalah "
-        f"**K = {int(best['Jumlah Cluster (K)'])}** "
-        f"dengan Total Rank = {best['Total_Rank']:.0f}."
-    )
+        st.success(
+            f"K terbaik berdasarkan total ranking adalah "
+            f"**K = {int(best['Jumlah Cluster (K)'])}** "
+            f"dengan Total Rank = {best['Total_Rank']:.0f}."
+        )
 
 
 # ============================================================
