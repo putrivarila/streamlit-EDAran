@@ -1349,7 +1349,11 @@ elif page == "K-Medoids":
     st.markdown("#### Responden yang menjadi medoid")
     medoid_view = raw_df.iloc[medoids_kmedoids].copy()
     medoid_view.insert(0, "Nomor Responden", medoids_kmedoids + 1)
-    medoid_view.insert(1, "Kelompok", [f"Cluster {i}" for i in range(len(medoids_kmedoids))])
+    medoid_view.insert(
+        1,
+        "Kelompok",
+        [f"Cluster {i}" for i in range(len(medoids_kmedoids))]
+    )
     st.dataframe(medoid_view, use_container_width=True)
 
     st.markdown(
@@ -1372,12 +1376,20 @@ elif page == "K-Medoids":
         "Bandingkan beberapa nilai K untuk melihat perubahan Silhouette Score, "
         "Davies-Bouldin Index, Calinski-Harabasz Index, dan total cost."
     )
-    if st.button("Uji K = 2 sampai 6", key="run_kmedoids_search", type="primary"):
-        with st.spinner("Menghitung beberapa konfigurasi K-Medoids. Proses ini dapat memerlukan waktu..."):
+
+    if st.button(
+        "Uji K = 2 sampai 6",
+        key="run_kmedoids_search",
+        type="primary"
+    ):
+        with st.spinner(
+            "Menghitung beberapa konfigurasi K-Medoids. "
+            "Proses ini dapat memerlukan waktu..."
+        ):
             st.session_state.kmedoids_search_result = search_kmedoids_k(X_pca)
 
-        if "kmedoids_search_result" in st.session_state:
-        search_result = st.session_state.kmedoids_search_result
+    if "kmedoids_search_result" in st.session_state:
+        search_result = st.session_state.kmedoids_search_result.copy()
 
         # Ranking Silhouette Score (tertinggi = terbaik)
         search_result["Rank_Silhouette"] = (
@@ -1407,6 +1419,8 @@ elif page == "K-Medoids":
         ].sum(axis=1)
 
         # Menampilkan tabel hasil evaluasi dan ranking
+        st.markdown("#### Hasil evaluasi dan ranking K-Medoids")
+
         st.dataframe(
             search_result.round(4),
             hide_index=True,
@@ -1419,11 +1433,17 @@ elif page == "K-Medoids":
         ]
 
         st.success(
-            f"K terbaik berdasarkan total ranking adalah "
+            f"K terbaik berdasarkan Total Ranking adalah "
             f"**K = {int(best['Jumlah Cluster (K)'])}** "
             f"dengan Total Rank = {best['Total_Rank']:.0f}."
         )
 
+        st.caption(
+            "Pemilihan K dilakukan berdasarkan penjumlahan ranking "
+            "Silhouette Score, Davies-Bouldin Index, dan "
+            "Calinski-Harabasz Index. Total ranking terkecil "
+            "menjadi konfigurasi yang direkomendasikan."
+        )
 
 # ============================================================
 # PAGE: COMPARISON
