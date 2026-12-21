@@ -24,7 +24,7 @@ from sklearn.neighbors import NearestNeighbors
 # PAGE CONFIG & VISUAL STYLE
 # ============================================================
 st.set_page_config(
-    page_title="EDAran | Clustering Studio",
+    page_title="EDAran | Clustering",
     page_icon="✦",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -623,7 +623,7 @@ st.sidebar.markdown(
         EDARAN ANALYTICS
       </div>
       <div style="font-size:23px;font-weight:850;color:#214C39;margin-top:4px;">
-        Clustering Studio
+        Clustering
       </div>
       <div style="font-size:12px;color:#587765;margin-top:5px;">
         Explore · Cluster · Understand
@@ -1550,7 +1550,7 @@ st.markdown(
     """
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
                 color:#8A96A9;font-size:11px;padding:4px 2px 10px 2px;">
-      <span><b style="color:#53627A;">EDAran Clustering Studio</b> · Data exploration and clustering</span>
+      <span><b style="color:#53627A;">EDAran Clustering</b> · Data exploration and clustering</span>
       <span>K-Means · DBSCAN · K-Medoids</span>
     </div>
     """,
