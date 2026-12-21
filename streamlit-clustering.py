@@ -682,7 +682,7 @@ if "analysis_config" not in st.session_state:
         "kmeans_k": 2,
         "dbscan_eps": 2.3,
         "dbscan_min_samples": 2,
-        "kmedoids_k": 2,
+        "kmedoids_k": 3,
         "k_distance_neighbors": 8,
     }
 
