@@ -892,8 +892,7 @@ if page == "Beranda":
               <div class="method-title">K-Means</div>
               <div class="method-copy">
                 Membagi data ke sejumlah kelompok berdasarkan kedekatan
-                terhadap titik pusat (centroid). Cocok untuk melihat
-                pola kelompok yang telah ditentukan jumlahnya.
+                terhadap titik pusat (centroid). 
               </div>
             </div>
             """,
