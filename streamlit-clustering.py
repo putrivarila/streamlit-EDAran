@@ -24,7 +24,7 @@ from sklearn.neighbors import NearestNeighbors
 # PAGE CONFIG & VISUAL STYLE
 # ============================================================
 st.set_page_config(
-    page_title="EDAran | Clustering",
+    page_title="EDAran | Clustering Studio",
     page_icon="✦",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -62,16 +62,6 @@ st.markdown(
     [data-testid="stSidebar"] [data-baseweb="select"] > div {
         background: #FFFFFF;
         border-color: #CFE5D7;
-    }
-    /* Warna chip/tag pilihan pada st.multiselect di sidebar */
-    [data-testid="stSidebar"] [data-baseweb="tag"] {
-        background-color: #3EB489 !important;
-        border: 1px solid #2F9D75 !important;
-        color: #FFFFFF !important;
-    }
-    [data-testid="stSidebar"] [data-baseweb="tag"] * {
-        color: #FFFFFF !important;
-        fill: #FFFFFF !important;
     }
     [data-testid="stSidebar"] .stButton button,
     [data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button {
@@ -623,7 +613,7 @@ st.sidebar.markdown(
         EDARAN ANALYTICS
       </div>
       <div style="font-size:23px;font-weight:850;color:#214C39;margin-top:4px;">
-        Clustering
+        Clustering Studio
       </div>
       <div style="font-size:12px;color:#587765;margin-top:5px;">
         Explore · Cluster · Understand
@@ -1388,12 +1378,30 @@ elif page == "K-Medoids":
             st.session_state.kmedoids_search_result = search_kmedoids_k(X_pca)
 
     if "kmedoids_search_result" in st.session_state:
-        search_result = st.session_state.kmedoids_search_result
+        search_result = st.session_state.kmedoids_search_result.copy()
+        search_result["Rank_Silhouette"] = search_result["Silhouette Score"].rank(
+            ascending=False, method="min"
+        )
+        search_result["Rank_Davies_Bouldin"] = search_result["Davies-Bouldin Index"].rank(
+            ascending=True, method="min"
+        )
+        search_result["Rank_Calinski_Harabasz"] = search_result["Calinski-Harabasz Index"].rank(
+            ascending=False, method="min"
+        )
+        search_result["Total_Rank"] = search_result[
+            ["Rank_Silhouette", "Rank_Davies_Bouldin", "Rank_Calinski_Harabasz"]
+        ].sum(axis=1)
+
+        best_idx = search_result["Total_Rank"].idxmin()
+        best = search_result.loc[best_idx]
+
         st.dataframe(search_result.round(4), hide_index=True, use_container_width=True)
-        best = search_result.loc[search_result["Silhouette Score"].idxmax()]
         st.info(
-            f"Konfigurasi dengan Silhouette Score tertinggi pada pengujian ini "
-            f"adalah **K = {int(best['Jumlah Cluster (K)'])}**."
+            f"Konfigurasi K-Medoids terpilih berdasarkan total ranking tiga metrik "
+            f"(Silhouette, Davies-Bouldin, dan Calinski-Harabasz) adalah "
+            f"**K = {int(best['Jumlah Cluster (K)'])}** "
+            f"dengan total ranking **{best['Total_Rank']:.0f}**. "
+            f"Semakin kecil total ranking, semakin baik peringkat gabungannya."
         )
 
 
@@ -1550,7 +1558,7 @@ st.markdown(
     """
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
                 color:#8A96A9;font-size:11px;padding:4px 2px 10px 2px;">
-      <span><b style="color:#53627A;">EDAran Clustering</b> · Data exploration and clustering</span>
+      <span><b style="color:#53627A;">EDAran Clustering Studio</b> · Data exploration and clustering</span>
       <span>K-Means · DBSCAN · K-Medoids</span>
     </div>
     """,
