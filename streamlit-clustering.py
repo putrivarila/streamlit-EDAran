@@ -861,12 +861,12 @@ if page == "Beranda":
     st.markdown(
         f"""
         <div class="hero">
-          <div class="hero-kicker">EDARAN ANALYTICS · CLUSTERING WORKSPACE</div>
-          <h1>Temukan pola di balik data.</h1>
+          <div class="hero-kicker">EDARAN ANALYTICS · CLUSTERING</div>
+          <h1>Preferensi dan Strategi Pemanfaatan Sumber dan Media dalam Mengakses Referensi Akademik oleh Sivitas Akademika</h1>
           <p>
-            Eksplorasi karakteristik responden dan temukan kelompok dengan
-            tiga pendekatan clustering. Atur parameter, amati persebaran,
-            lalu bandingkan hasilnya dalam satu ruang analisis.
+            Eksplorasi preferensi dan strategi sivitas akademika dalam memilih, mengakses, dan memanfaatkan sumber 
+            serta media referensi akademik. Identifikasi pola pengelompokan melalui tiga algoritma clustering, amati 
+            karakteristik setiap kelompok, dan bandingkan hasil analisisnya.
           </p>
         </div>
         """,
