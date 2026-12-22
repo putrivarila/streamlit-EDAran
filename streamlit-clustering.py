@@ -588,7 +588,7 @@ def evaluate_dbscan_eps(X_pca):
 @st.cache_data(show_spinner=False)
 def search_kmedoids_k(X_pca):
     rows = []
-    for k in range(2, 7):
+    for k in range(2, 9):
         labels, medoids, cost = kmedoids_pam(
             X_pca, k=k, max_iter=100, n_init=20, random_state=42
         )
