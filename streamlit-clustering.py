@@ -1378,7 +1378,7 @@ elif page == "K-Medoids":
     )
 
     if st.button(
-        "Uji K = 2 sampai 6",
+        "Uji K = 2 sampai 8",
         key="run_kmedoids_search",
         type="primary"
     ):
