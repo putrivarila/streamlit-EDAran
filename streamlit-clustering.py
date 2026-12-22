@@ -926,12 +926,6 @@ if page == "Beranda":
             unsafe_allow_html=True,
         )
 
-    st.dataframe(
-    current_summary.round(4),
-    hide_index=True,
-    use_container_width=True
-    )
-
     st.markdown(
         """
         <div class="soft-note">
