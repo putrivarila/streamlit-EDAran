@@ -1102,8 +1102,8 @@ elif page == "Persiapan Data":
         markers=True,
         title="Varians Kumulatif PCA",
     )
-    fig.add_hline(y=80, line_dash="dash", line_color="#3EB489", annotation_text="80%")
-    fig.add_hline(y=90, line_dash="dash", line_color="#26765B", annotation_text="90%")
+    fig.add_hline(y=80, line_dash="dash", line_color="#3EB489", annotation_text="75%")
+    fig.add_hline(y=90, line_dash="dash", line_color="#26765B", annotation_text="87%")
     fig.update_layout(
         height=380,
         paper_bgcolor="rgba(0,0,0,0)",
