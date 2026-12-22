@@ -704,7 +704,7 @@ with st.sidebar.expander("⚙️ Pengaturan model", expanded=False):
         dbscan_min_input = st.slider("Min Samples", 2, 8, cfg["dbscan_min_samples"])
         k_distance_input = st.slider("Tetangga untuk K-Distance", 2, 15, cfg["k_distance_neighbors"])
         st.markdown("**K-Medoids**")
-        kmedoids_k_input = st.slider("Jumlah cluster ", 2, 6, cfg["kmedoids_k"])
+        kmedoids_k_input = st.slider("Jumlah cluster ", 2, 8, cfg["kmedoids_k"])
         apply_settings = st.form_submit_button("Terapkan pengaturan", use_container_width=True)
 
     if apply_settings:
