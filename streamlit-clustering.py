@@ -670,7 +670,6 @@ page = st.sidebar.radio(
         "DBSCAN",
         "K-Medoids",
         "Perbandingan",
-        "Unduh Hasil",
     ],
     label_visibility="collapsed",
 )
