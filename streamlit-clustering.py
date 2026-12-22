@@ -1537,56 +1537,6 @@ elif page == "Perbandingan":
 
 
 # ============================================================
-# PAGE: DOWNLOAD
-# ============================================================
-elif page == "Unduh Hasil":
-    page_header(
-        "EXPORT CENTER",
-        "Unduh Hasil Analisis",
-        "Simpan label cluster dan ringkasan evaluasi untuk digunakan dalam laporan atau analisis lanjutan.",
-    )
-
-    st.markdown("#### Dataset dengan label clustering")
-    st.dataframe(result_df.head(15), use_container_width=True)
-
-    csv_bytes = result_df.to_csv(index=False).encode("utf-8-sig")
-    st.download_button(
-        "⬇ Unduh seluruh hasil clustering (CSV)",
-        data=csv_bytes,
-        file_name="hasil_clustering_EDAran.csv",
-        mime="text/csv",
-        type="primary",
-        use_container_width=True,
-    )
-
-    summary = pd.DataFrame([
-        {
-            "Metode": "K-Means",
-            **metrics_kmeans,
-        },
-        {
-            "Metode": "DBSCAN",
-            **metrics_dbscan,
-        },
-        {
-            "Metode": "K-Medoids",
-            **metrics_kmedoids,
-            "Total Cost": kmedoids_cost,
-        },
-    ])
-    st.markdown("#### Ringkasan evaluasi")
-    st.dataframe(summary.round(4), hide_index=True, use_container_width=True)
-
-    st.download_button(
-        "⬇ Unduh ringkasan evaluasi (CSV)",
-        data=summary.to_csv(index=False).encode("utf-8-sig"),
-        file_name="ringkasan_evaluasi_clustering.csv",
-        mime="text/csv",
-        use_container_width=True,
-    )
-
-
-# ============================================================
 # FOOTER
 # ============================================================
 st.markdown("---")
