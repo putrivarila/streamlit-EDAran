@@ -926,31 +926,6 @@ if page == "Beranda":
             unsafe_allow_html=True,
         )
 
-    st.markdown("### Ringkasan hasil saat ini")
-    current_summary = pd.DataFrame([
-    {
-        "Metode": "K-Means",
-        "Cluster": metrics_kmeans["Jumlah Cluster"],
-        "Silhouette": metrics_kmeans["Silhouette Score"],
-        "Davies-Bouldin": metrics_kmeans["Davies-Bouldin Index"],
-        "Calinski-Harabasz": metrics_kmeans["Calinski-Harabasz Index"],
-    },
-    {
-        "Metode": "DBSCAN",
-        "Cluster": metrics_dbscan["Jumlah Cluster"],
-        "Silhouette": metrics_dbscan["Silhouette Score"],
-        "Davies-Bouldin": metrics_dbscan["Davies-Bouldin Index"],
-        "Calinski-Harabasz": metrics_dbscan["Calinski-Harabasz Index"],
-    },
-    {
-        "Metode": "K-Medoids",
-        "Cluster": metrics_kmedoids["Jumlah Cluster"],
-        "Silhouette": metrics_kmedoids["Silhouette Score"],
-        "Davies-Bouldin": metrics_kmedoids["Davies-Bouldin Index"],
-        "Calinski-Harabasz": metrics_kmedoids["Calinski-Harabasz Index"],
-    },
-    ])
-
     st.dataframe(
     current_summary.round(4),
     hide_index=True,
