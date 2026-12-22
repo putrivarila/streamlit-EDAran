@@ -864,9 +864,7 @@ if page == "Beranda":
           <div class="hero-kicker">EDARAN ANALYTICS · CLUSTERING</div>
           <h1>Preferensi dan Strategi Pemanfaatan Sumber dan Media dalam Mengakses Referensi Akademik oleh Sivitas Akademika</h1>
           <p>
-            Eksplorasi preferensi dan strategi sivitas akademika dalam memilih, mengakses, dan memanfaatkan sumber 
-            serta media referensi akademik. Identifikasi pola pengelompokan melalui tiga algoritma clustering, amati 
-            karakteristik setiap kelompok, dan bandingkan hasil analisisnya.
+            Eksplorasi preferensi dan strategi sivitas akademika dalam memilih, mengakses, dan memanfaatkan sumber serta media referensi akademik. Identifikasi pola pengelompokan melalui tiga algoritma clustering, amati karakteristik setiap kelompok, dan bandingkan hasil analisisnya.
           </p>
         </div>
         """,
