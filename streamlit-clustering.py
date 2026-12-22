@@ -1166,7 +1166,6 @@ elif page == "K-Means":
         )
 
     show_profile(labels_kmeans, "K-Means")
-    show_evaluation_explainer()
 
     st.markdown("#### Eksplorasi jumlah cluster")
     st.write(
@@ -1240,7 +1239,6 @@ elif page == "DBSCAN":
         )
 
     show_profile(labels_dbscan, "DBSCAN")
-    show_evaluation_explainer()
 
     st.markdown("#### K-Distance Plot")
     st.write(
@@ -1304,7 +1302,7 @@ elif page == "DBSCAN":
             hide_index=True,
             use_container_width=True,
         )
-
+    show_evaluation_explainer()
 
 # ============================================================
 # PAGE: K-MEDOIDS
@@ -1367,7 +1365,6 @@ elif page == "K-Medoids":
     )
 
     show_profile(labels_kmedoids, "K-Medoids")
-    show_evaluation_explainer()
 
     st.markdown("#### Eksplorasi jumlah cluster")
     st.write(
@@ -1442,6 +1439,7 @@ elif page == "K-Medoids":
             "Calinski-Harabasz Index. Total ranking terkecil "
             "menjadi konfigurasi yang direkomendasikan."
         )
+    show_evaluation_explainer()
 
 # ============================================================
 # PAGE: COMPARISON
